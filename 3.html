@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Portofolio Irfan Afriza, siswa kelas X PPLG.">
+  <title>Irfan Afriza — Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f4f2;
+      --card: #fff;
+      --ink: #111;
+      --muted: #656565;
+      --line: #d8d8d5;
+      --accent: #111;
+      --accent-soft: #e5e5e2;
+      --pill: #111;
+      --pill-text: #fff;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080808;
+      --card: #121212;
+      --ink: #f4f4f2;
+      --muted: #aaa;
+      --line: #303030;
+      --accent: #fff;
+      --accent-soft: #292929;
+      --pill: #f4f4f2;
+      --pill-text: #111;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #080808;
+        --card: #121212;
+        --ink: #f4f4f2;
+        --muted: #aaa;
+        --line: #303030;
+        --accent: #fff;
+        --accent-soft: #292929;
+        --pill: #f4f4f2;
+        --pill-text: #111;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(120, 120, 120, .08), transparent 45rem),
+        var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.75 "Manrope", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: fixed;
+      z-index: 500;
+      top: 8px;
+      left: 8px;
+      padding: 8px 14px;
+      transform: translateY(-160%);
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .skip:focus { transform: none; }
+
+    .nav {
+      position: fixed;
+      z-index: 100;
+      top: 14px;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 clamp(12px, 3vw, 34px);
+      pointer-events: none;
+    }
+
+    .nav > * { pointer-events: auto; }
+
+    .logo,
+    .burger {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--pill);
+      color: var(--pill-text);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--pill);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, .16);
+    }
+
+    .pill a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--pill-text);
+      opacity: .7;
+      font-size: 11px;
+      transition: .2s ease;
+    }
+
+    .pill a:hover { opacity: 1; }
+
+    .pill a.active {
+      background: var(--pill-text);
+      color: var(--pill);
+      opacity: 1;
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tool-button {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tool-button:hover { background: var(--accent-soft); }
+    .burger { display: none; font-size: 18px; }
+
+    main section {
+      padding-block: 105px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero {
+      min-height: 720px;
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 115px 0 40px;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      opacity: .28;
+      background:
+        linear-gradient(rgba(128,128,128,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(128,128,128,.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      width: min(55%, 650px);
+      padding-bottom: 35px;
+      animation: rise-in .8s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .hero h1 {
+      margin: 24px 0 18px;
+      font: 700 clamp(42px, 6vw, 78px)/1.06 "Space Mono", monospace;
+      letter-spacing: -.09em;
+    }
+
+    .hero h1 .quiet { color: var(--muted); }
+
+    .gradient {
+      background: linear-gradient(110deg, #111, #888, #111);
+      background-size: 200% auto;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+      animation: gradient-shift 6s ease-in-out infinite alternate;
+    }
+
+    :root[data-theme="dark"] .gradient {
+      background-image: linear-gradient(110deg, #fff, #777, #fff);
+    }
+
+    .hero-copy > p {
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 10px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-3px); }
+
+    .button.primary {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .hero-photo-area {
+      position: absolute;
+      z-index: 1;
+      right: 4%;
+      bottom: 0;
+      width: min(47vw, 580px);
+      height: min(76vh, 690px);
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      animation: photo-in 1s .12s both;
+    }
+
+    .hero-name {
+      position: absolute;
+      z-index: 0;
+      right: -5%;
+      bottom: -.02em;
+      color: transparent;
+      font: 700 clamp(120px, 24vw, 340px)/.76 "Space Mono", monospace;
+      letter-spacing: -.14em;
+      white-space: nowrap;
+      -webkit-text-stroke: 1px var(--muted);
+      opacity: .42;
+      user-select: none;
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 1;
+      width: min(82%, 430px);
+      height: 88%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(150deg, transparent 20%, var(--accent-soft));
+      mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    .vertical-label {
+      position: absolute;
+      z-index: 3;
+      right: 0;
+      top: 40%;
+      padding-right: 10px;
+      border-right: 1px solid var(--ink);
+      font-size: 9px;
+      letter-spacing: .14em;
+      writing-mode: vertical-rl;
+    }
+
+    .hero-index {
+      position: absolute;
+      z-index: 4;
+      bottom: 17px;
+      left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 8px;
+      text-transform: uppercase;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 28px 0;
+      margin: -8px 0;
+    }
+
+    .marquee {
+      width: 110%;
+      margin-left: -5%;
+      padding: 14px 0;
+      transform: rotate(-3deg);
+      overflow: hidden;
+      background: var(--pill);
+      color: var(--pill-text);
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 35px;
+      animation: marquee 28s linear infinite;
+      font: 700 clamp(19px, 3vw, 32px) "Space Mono", monospace;
+      text-transform: uppercase;
+    }
+
+    .marquee-track span::after {
+      content: "✳";
+      margin-left: 35px;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      margin: 8px 0 0;
+      font: 700 clamp(34px, 5vw, 58px)/1.05 "Space Mono", monospace;
+      letter-spacing: -.09em;
+    }
+
+    .section-head > p {
+      max-width: 390px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 5vw;
+    }
+
+    .about-card {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .about-mark {
+      color: transparent;
+      font: 700 clamp(90px, 12vw, 150px)/.9 "Space Mono", monospace;
+      letter-spacing: -.14em;
+      -webkit-text-stroke: 1px var(--muted);
+    }
+
+    .about-card footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .about-copy p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .about-copy strong { color: var(--ink); }
+
+    .quote {
+      margin: 20px 0;
+      padding-left: 14px;
+      border-left: 2px solid var(--ink);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .fact {
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .fact small {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .fact strong { font-size: 9px; }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .skill {
+      min-height: 170px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-4px);
+      background: var(--accent-soft);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .skill-top b { color: var(--ink); }
+
+    .skill h3 {
+      margin: 23px 0 6px;
+      font-size: 16px;
+    }
+
+    .skill p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .skill-status {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 8px;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 0;
+      border-block: 1px solid var(--line);
+    }
+
+    .search {
+      flex: 1 1 220px;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: none;
+      background: var(--card);
+      font-size: 10px;
+    }
+
+    .search:focus { border-color: var(--ink); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .filter {
+      min-height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 9px;
+      transition: .2s ease;
+    }
+
+    .filter[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .count {
+      min-height: 20px;
+      margin: 6px 0 12px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .project {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+    }
+
+    .project[hidden] { display: none; }
+
+    .cover {
+      min-height: 175px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 15px;
+      background:
+        radial-gradient(circle at 75% 25%, #777 0, transparent 28%),
+        linear-gradient(135deg, #111, #555);
+      color: #fff;
+    }
+
+    .cover.light {
+      background:
+        radial-gradient(circle at 75% 25%, #aaa 0, transparent 28%),
+        linear-gradient(135deg, #333, #888);
+    }
+
+    .cover-index {
+      position: absolute;
+      top: 11px;
+      left: 13px;
+      font-size: 8px;
+      opacity: .8;
+    }
+
+    .cover-title {
+      font: 700 clamp(30px, 4vw, 48px)/.95 "Space Mono", monospace;
+      letter-spacing: -.11em;
+    }
+
+    .cover-icon { font-size: 19px; }
+
+    .game-frame {
+      display: flex;
+      justify-content: center;
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      background: #111;
+    }
+
+    .game-frame iframe {
+      display: block;
+      width: 100%;
+      max-width: 485px;
+      height: auto;
+      aspect-ratio: 485 / 402;
+      border: 0;
+      background: #fff;
+    }
+
+    .project-body { padding: 14px; }
+
+    .project-title {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-title h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .category {
+      color: var(--muted);
+      font-size: 8px;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .project-description {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    details {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .details-copy {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .details-copy p { margin: 5px 0; }
+    .details-copy strong { color: var(--ink); }
+
+    .empty {
+      display: none;
+      padding: 25px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty.show { display: block; }
+
+    .journey {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 5vw;
+    }
+
+    .timeline {
+      margin-left: 5px;
+      border-left: 1px solid var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 23px 20px;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 5px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--bg);
+      content: "";
+    }
+
+    .timeline-item small {
+      color: var(--muted);
+      font-size: 8px;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      margin: 5px 0;
+      font-size: 13px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .record {
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .record + .record { margin-top: 9px; }
+
+    .record small {
+      color: var(--muted);
+      font-size: 8px;
+      text-transform: uppercase;
+    }
+
+    .record h3 {
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    .record p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .note {
+      min-height: 150px;
+      padding: 13px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transition: background .2s ease;
+    }
+
+    .note:hover { background: var(--card); }
+
+    .note small {
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .note h3 {
+      margin: 17px 0 7px;
+      font-size: 12px;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+    }
+
+    .contact-title {
+      margin: 0 0 12px;
+      font: 700 clamp(32px, 5vw, 58px)/1.05 "Space Mono", monospace;
+      letter-spacing: -.1em;
+    }
+
+    .contact-copy {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact-links { display: grid; gap: 6px; }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 10px;
+      transition: border-color .2s ease, color .2s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 11px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--ink);
+      background: var(--card);
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 10px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--ink); }
+
+    .contact-form textarea { min-height: 90px; resize: vertical; }
+
+    .contact-form button {
+      min-height: 38px;
+      border: 0;
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    footer { border-top: 1px solid var(--line); }
+
+    .footer-row {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .footer-row a:hover { color: var(--ink); }
+
+    .footer-mark {
+      overflow: hidden;
+      color: transparent;
+      font: 700 clamp(75px, 19vw, 250px)/.78 "Space Mono", monospace;
+      letter-spacing: -.13em;
+      text-align: center;
+      -webkit-text-stroke: 1px var(--line);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes photo-in {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gradient-shift {
+      from { background-position: 0% 50%; }
+      to { background-position: 100% 50%; }
+    }
+
+    @media (max-width: 900px) {
+      .burger { display: grid; }
+
+      .pill {
+        position: absolute;
+        top: 50px;
+        left: 12px;
+        right: 12px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 9px;
+        border-radius: 20px;
+      }
+
+      .pill.open { display: flex; }
+
+      .pill a {
+        padding: 10px;
+        text-align: center;
+      }
+
+      .contact,
+      .journey,
+      .about-grid { grid-template-columns: 1fr; }
+
+      .hero-copy {
+        width: 60%;
+        padding-bottom: 55px;
+      }
+
+      .hero-photo-area {
+        right: 0;
+        width: 55vw;
+      }
+
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .skill { min-height: 155px; }
+    }
+
+    @media (max-width: 600px) {
+      main section { padding-block: 70px; }
+
+      .wrap { width: calc(100% - 28px); }
+      .logo { width: 36px; height: 36px; }
+      .tool-button { min-width: 36px; height: 36px; padding-inline: 8px; }
+
+      .hero {
+        min-height: auto;
+        display: block;
+        padding-top: 105px;
+      }
+
+      .hero-copy {
+        width: 100%;
+        padding: 0 0 20px;
+      }
+
+      .hero h1 { font-size: clamp(34px, 9vw, 52px); }
+
+      .hero-photo-area {
+        position: relative;
+        right: auto;
+        width: 100%;
+        height: 390px;
+        margin-top: 8px;
+      }
+
+      .portrait-frame {
+        width: min(78%, 330px);
+        height: 94%;
+      }
+
+      .hero-name {
+        right: 50%;
+        transform: translateX(50%);
+        font-size: 29vw;
+      }
+
+      .vertical-label { display: none; }
+      .hero-index { position: relative; bottom: auto; margin-top: 12px; }
+      .section-head { align-items: start; flex-direction: column; gap: 8px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .notes { grid-template-columns: 1fr; }
+      .note { min-height: 120px; }
+      .footer-row { flex-wrap: wrap; padding-block: 10px; }
+    }
+
+    @media (max-width: 400px) {
+      .skills { grid-template-columns: 1fr; }
+      .skill { min-height: 130px; }
+      .hero-photo-area { height: 330px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    .hero .figure {
+      width: clamp(220px, 32vw, 400px) !important;
+      max-height: 76vh;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    @media (max-width: 700px) {
+      .hero .figure {
+        width: min(72vw, 300px) !important;
+        max-height: 60vh;
+      }
+    }
+
+    .project,
+    .skill,
+    .button,
+    .tool-button,
+    .filter,
+    .contact-link {
+      transition-duration: .42s;
+      transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .project,
+    .skill {
+      border-radius: 18px;
+    }
+
+    .project:hover,
+    .skill:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .1);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .filter:hover {
+      transform: translateY(-1px);
+    }
+
+    .contact-link:hover {
+      transform: translateX(3px);
+    }
+
+    .reveal {
+      transform: translateY(20px);
+      transition:
+        opacity .75s cubic-bezier(.22, 1, .36, 1),
+        transform .75s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project,
+      .skill,
+      .button,
+      .tool-button,
+      .filter,
+      .contact-link,
+      .reveal {
+        transition-duration: .01ms !important;
+      }
+    }
+
+    .live-preview {
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      background: #111;
+    }
+
+    .live-preview iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: 0;
+      background: #fff;
+    }
+
+    .preview-open {
+      display: block;
+      padding: 9px 10px 2px;
+      color: #fff;
+      font-size: 10px;
+      text-align: right;
+    }
+
+    .preview-open:hover { text-decoration: underline; }
+
+    .project-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .project-action:hover {
+      background: var(--ink);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+      .live-preview iframe { height: 390px; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main" data-id="Lewati ke konten" data-en="Skip to content">Lewati ke konten</a>
+
+  <header class="nav">
+    <a class="logo" href="#home" aria-label="Irfan Afriza">IA</a>
+
+    <nav class="pill" id="navLinks" aria-label="Navigasi utama">
+      <a href="#home" class="active" data-id="Beranda" data-en="Home">Beranda</a>
+      <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
+      <a href="#skills" data-id="Skill" data-en="Skills">Skill</a>
+      <a href="#projects" data-id="Karya" data-en="Works">Karya</a>
+      <a href="#experience" data-id="Proses" data-en="Process">Proses</a>
+      <a href="#certificates" data-id="Sertifikat" data-en="Certificates">Sertifikat</a>
+      <a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a>
+    </nav>
+
+    <div class="tools">
+      <button class="tool-button" id="languageButton" type="button" aria-label="Switch language">EN</button>
+      <button class="tool-button" id="themeButton" type="button" aria-label="Ganti tema">☾</button>
+      <button class="burger" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          <span data-id="Portofolio digital / Kelas X PPLG" data-en="Digital portfolio / Grade X PPLG">Portofolio digital / Kelas X PPLG</span>
+        </div>
+
+        <h1>
+          <span data-id="Aku ubah ide" data-en="I turn ideas">Aku ubah ide</span><br>
+          <span class="quiet" data-id="jadi dunia" data-en="into worlds">jadi dunia</span><br>
+          <span class="gradient" data-id="interaktif." data-en="you can play.">interaktif.</span>
+        </h1>
+
+        <p data-id="Aku Irfan Afriza, siswa PPLG yang tertarik pada web dan game. Portofolio ini merekam apa yang kubangun, cara kerjanya, dan apa yang ingin kucoba berikutnya." data-en="I'm Irfan Afriza, a PPLG student interested in web and games. This portfolio tracks what I build, how it works, and what I want to explore next.">
+          Aku Irfan Afriza, siswa PPLG yang tertarik pada web dan game. Portofolio ini merekam apa yang kubangun, cara kerjanya, dan apa yang ingin kucoba berikutnya.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="#projects" data-id="Jelajahi karya ↓" data-en="Explore the work ↓">Jelajahi karya ↓</a>
+          <a class="button" href="https://github.com/elipran-blip/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-area">
+        <div class="hero-name" aria-hidden="true">IRFAN</div>
+        <img
+          class="figure"
+          src="foto2.png"
+          alt="Foto Irfan Afriza"
+          style="width: min(92vw, 500px) !important; max-height: 92vh; height: auto; object-fit: contain;"
+        >
+      </div>
+
+      <div class="vertical-label">PPLG · X<br>HTML · CSS · JAVASCRIPT · SCRATCH</div>
+
+      <div class="hero-index">
+        <span>HTML · CSS · JAVASCRIPT · SCRATCH</span>
+        <span data-id="Belajar → Membangun → Mengulang" data-en="Learn → Build → Iterate">Belajar → Membangun → Mengulang</span>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>Web Development</span><span>Game Design</span><span>PPLG / Grade X</span><span>Learning by Building</span>
+          <span>Web Development</span><span>Game Design</span><span>PPLG / Grade X</span><span>Learning by Building</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap" id="about">
+      <header class="section-head reveal">
+        <div>
+          <span class="section-label">01 / ABOUT</span>
+          <h2 data-id="Aku <span class='gradient'>Irfan.</span>" data-en="I am <span class='gradient'>Irfan.</span>">Aku <span class="gradient">Irfan.</span></h2>
+        </div>
+        <p data-id="Siswa PPLG yang belajar dengan mengubah pertanyaan kecil menjadi eksperimen digital." data-en="A PPLG student learning by turning small questions into digital experiments.">Siswa PPLG yang belajar dengan mengubah pertanyaan kecil menjadi eksperimen digital.</p>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <span class="section-label">IA / PPLG</span>
+          <span class="about-mark">IA.</span>
+          <footer><span>IRFAN AFRIZA</span><span>INDONESIA · PPLG</span></footer>
+        </div>
+
+        <div class="about-copy reveal">
+          <p data-id="Halo, aku <strong>Irfan Afriza</strong>, siswa kelas X Program Pengembangan Perangkat Lunak dan Gim (PPLG). Aku tertarik pada momen ketika sebuah ide mulai bisa disentuh: ada tombol untuk ditekan, alur untuk diikuti, atau game untuk dicoba." data-en="Hi, I'm <strong>Irfan Afriza</strong>, a Grade X student in the Software and Game Development program (PPLG). I'm interested in the moment an idea becomes something you can interact with: a button to press, a flow to follow, or a game to try.">
+            Halo, aku <strong>Irfan Afriza</strong>, siswa kelas X Program Pengembangan Perangkat Lunak dan Gim (PPLG). Aku tertarik pada momen ketika sebuah ide mulai bisa disentuh: ada tombol untuk ditekan, alur untuk diikuti, atau game untuk dicoba.
+          </p>
+          <p data-id="Aku belajar lewat proyek kecil dan eksperimen. Kalau ada yang belum bekerja, aku coba cari penyebabnya, ubah pendekatan, lalu lihat hasilnya lagi. Proses itu yang ingin aku dokumentasikan lewat portofolio ini." data-en="I learn through small projects and experiments. When something doesn't work, I look for the cause, try another approach, and see what changes. This portfolio documents that process.">
+            Aku belajar lewat proyek kecil dan eksperimen. Kalau ada yang belum bekerja, aku coba cari penyebabnya, ubah pendekatan, lalu lihat hasilnya lagi. Proses itu yang ingin aku dokumentasikan lewat portofolio ini.
+          </p>
+          <p data-id="Di sini aku menandai mana karya yang bisa dicoba, mana yang masih berupa konsep, dan apa peranku di dalamnya." data-en="Here I label which work is playable, which is still a concept, and what my role was.">
+            Di sini aku menandai mana karya yang bisa dicoba, mana yang masih berupa konsep, dan apa peranku di dalamnya.
+          </p>
+
+          <blockquote class="quote" data-id="“Bikin versi kecilnya dulu. Dari situ, baru kelihatan pertanyaan berikutnya.”" data-en="“Build a small version first. Then the next question becomes visible.”">
+            “Bikin versi kecilnya dulu. Dari situ, baru kelihatan pertanyaan berikutnya.”
+          </blockquote>
+
+          <div class="facts">
+            <div class="fact"><small>PROGRAM</small><strong>KELAS X / PPLG</strong></div>
+            <div class="fact"><small>FOCUS</small><strong>WEB + GAME</strong></div>
+            <div class="fact"><small>WEB STACK</small><strong>HTML · CSS · JS</strong></div>
+            <div class="fact"><small>APPROACH</small><strong>BUILD / TEST / REFINE</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <header class="section-head reveal">
+        <div>
+          <span class="section-label">02 / TOOLKIT</span>
+          <h2 data-id="Yang sedang kupelajari" data-en="What I'm learning">Yang sedang kupelajari</h2>
+        </div>
+        <p data-id="Bukan skor kemampuan. Ini peta hal yang kupelajari dan praktikkan." data-en="No invented skill scores. This is a map of what I'm learning and practicing.">Bukan skor kemampuan. Ini peta hal yang kupelajari dan praktikkan.</p>
+      </header>
+
+      <div class="skills">
+        <article class="skill reveal">
+          <div class="skill-top"><span>01 / STRUCTURE</span><b>HTML</b></div>
+          <h3>Halaman web</h3>
+          <p data-id="Menyusun isi dan struktur halaman web." data-en="Structuring web page content.">Menyusun isi dan struktur halaman web.</p>
+          <span class="skill-status" data-id="Dipraktikkan di proyek" data-en="Used in projects">Dipraktikkan di proyek</span>
+        </article>
+
+        <article class="skill reveal">
+          <div class="skill-top"><span>02 / VISUAL</span><b>CSS</b></div>
+          <h3>Layout & style</h3>
+          <p data-id="Mengatur tampilan, warna, dan responsivitas." data-en="Building visual styles and responsive layouts.">Mengatur tampilan, warna, dan responsivitas.</p>
+          <span class="skill-status" data-id="Dipraktikkan di proyek" data-en="Used in projects">Dipraktikkan di proyek</span>
+        </article>
+
+        <article class="skill reveal">
+          <div class="skill-top"><span>03 / INTERACTION</span><b>JS</b></div>
+          <h3>JavaScript</h3>
+          <p data-id="Menambahkan interaksi dan perilaku pada halaman." data-en="Adding interactions and behavior to pages.">Menambahkan interaksi dan perilaku pada halaman.</p>
+          <span class="skill-status" data-id="Sedang dikembangkan" data-en="In progress">Sedang dikembangkan</span>
+        </article>
+
+        <article class="skill reveal">
+          <div class="skill-top"><span>04 / GAME</span><b>SCRATCH</b></div>
+          <h3>Game logic</h3>
+          <p data-id="Mengeksplorasi aksi pemain dan respons game." data-en="Exploring player actions and game responses.">Mengeksplorasi aksi pemain dan respons game.</p>
+          <span class="skill-status" data-id="Ada demo yang bisa dicoba" data-en="Playable demo available">Ada demo yang bisa dicoba</span>
+        </article>
+
+        <article class="skill reveal">
+          <div class="skill-top"><span>05 / INTERFACE</span><b>UI / UX</b></div>
+          <h3>Alur pengguna</h3>
+          <p data-id="Memikirkan hierarki informasi dan kemudahan penggunaan." data-en="Thinking about information hierarchy and usability.">Memikirkan hierarki informasi dan kemudahan penggunaan.</p>
+          <span class="skill-status" data-id="Sedang dieksplorasi" data-en="Exploring">Sedang dieksplorasi</span>
+        </article>
+
+        <article class="skill reveal">
+          <div class="skill-top"><span>06 / PROCESS</span><b>DEBUG</b></div>
+          <h3>Problem solving</h3>
+          <p data-id="Mencari penyebab masalah, menguji, dan memperbaiki." data-en="Finding issues, testing, and improving.">Mencari penyebab masalah, menguji, dan memperbaiki.</p>
+          <span class="skill-status" data-id="Belajar lewat praktik" data-en="Learning by doing">Belajar lewat praktik</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects">
+      <header class="section-head reveal">
+        <div>
+          <span class="section-label">03 / SELECTED WORK</span>
+          <h2 data-id="Buka berkas proyek" data-en="Open the project files">Buka berkas proyek</h2>
+        </div>
+        <p data-id="Buka tiap kartu untuk melihat konteks, teknologi, dan rencana fitur proyek." data-en="Open each card to explore the project context, tools, and planned features.">Buka tiap kartu untuk melihat konteks, teknologi, dan rencana fitur proyek.</p>
+      </header>
+
+      <div class="controls reveal">
+        <input class="search" id="projectSearch" type="search" placeholder="Cari proyek, teknologi, atau kategori..." aria-label="Cari proyek">
+        <div class="filters" role="group" aria-label="Filter proyek">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true" data-id="Semua" data-en="All">Semua</button>
+          <button class="filter" type="button" data-filter="game" aria-pressed="false">Game</button>
+          <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter" type="button" data-filter="education" aria-pressed="false" data-id="Edukasi" data-en="Education">Edukasi</button>
+        </div>
+      </div>
+
+      <p class="count" id="resultCount" aria-live="polite"></p>
+
+      <div class="project-grid" id="projectGrid">
+        <article class="project reveal" data-category="game" data-search="pet care game scratch hewan virtual merawat makan mandi">
+          <div class="game-frame">
+            <iframe src="https://scratch.mit.edu/projects/1388200671/embed" title="Mainkan Pet Care Game" loading="lazy" allowtransparency="true" allowfullscreen></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-title"><h3>Pet Care Game</h3><span class="category">PLAYABLE / SCRATCH</span></div>
+            <p class="project-description" data-id="Game interaktif tentang rutinitas merawat hewan virtual, seperti memberi makan dan memandikan." data-en="An interactive game about caring for a virtual pet, such as feeding and bathing.">Game interaktif tentang rutinitas merawat hewan virtual, seperti memberi makan dan memandikan.</p>
+            <div class="tags"><span class="tag">Scratch</span><span class="tag">Game logic</span><span class="tag">Animation</span></div>
+            <a class="project-action" href="https://scratch.mit.edu/projects/1388200671/editor" target="_blank" rel="noopener noreferrer" data-id="Buka Pet Care di Scratch ↗" data-en="Open Pet Care in Scratch ↗">Buka Pet Care di Scratch ↗</a>
+            <details>
+              <summary data-id="Catatan proyek +" data-en="Project notes +">Catatan proyek +</summary>
+              <div class="details-copy">
+                <p><strong data-id="Pertanyaan:" data-en="Question:">Pertanyaan:</strong> <span data-id="Bagaimana rutinitas perawatan bisa dibuat terasa seperti permainan?" data-en="How can care routines feel like a game?">Bagaimana rutinitas perawatan bisa dibuat terasa seperti permainan?</span></p>
+                <p><strong data-id="Peran:" data-en="Role:">Peran:</strong> <span data-id="Mengembangkan game dan interaksi perawatan." data-en="Developing the game and care interactions.">Mengembangkan game dan interaksi perawatan.</span></p>
+                <p><strong data-id="Mulai:" data-en="Start:">Mulai:</strong> <span data-id="Tekan bendera hijau di atas." data-en="Press the green flag above.">Tekan bendera hijau di atas.</span></p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="web education" data-search="codestart belajar html website edukasi">
+          <div class="live-preview">
+            <iframe src="https://belajarhtml01.netlify.app/" title="Website CodeStart" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-title"><h3>CodeStart 2.0</h3><span class="category" data-id="Website belajar HTML" data-en="HTML learning website">Website belajar HTML</span></div>
+            <p class="project-description" data-id="Website belajar HTML yang bisa dijelajahi langsung lewat preview ini." data-en="An HTML learning website you can explore directly in this preview.">Website belajar HTML yang bisa dijelajahi langsung lewat preview ini.</p>
+            <div class="tags"><span class="tag">Website</span><span class="tag">HTML</span><span class="tag">Learning</span></div>
+            <a class="project-action" href="https://belajarhtml01.netlify.app" target="_blank" rel="noopener noreferrer" data-id="Buka website CodeStart ↗" data-en="Open CodeStart website ↗">Buka website CodeStart ↗</a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="game" data-search="space shooter game arcade pesawat luar angkasa">
+          <div class="live-preview">
+            <iframe src="https://spaceeeshoter.netlify.app/" title="Mainkan Space Shooter" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-title"><h3>Space Shooter</h3><span class="category">PLAYABLE / WEB GAME</span></div>
+            <p class="project-description" data-id="Game arcade bertema luar angkasa. Coba mainkan langsung di preview ini." data-en="A space-themed arcade game. Try playing it directly in this preview.">Game arcade bertema luar angkasa. Coba mainkan langsung di preview ini.</p>
+            <div class="tags"><span class="tag">Web Game</span><span class="tag">Arcade</span></div>
+            <a class="project-action" href="https://spaceeeshoter.netlify.app/" target="_blank" rel="noopener noreferrer" data-id="Buka Space Shooter ↗" data-en="Open Space Shooter ↗">Buka Space Shooter ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyState" data-id="Tidak ada karya yang cocok. Coba kata kunci atau filter lain." data-en="No matching work. Try another search or filter.">Tidak ada karya yang cocok. Coba kata kunci atau filter lain.</p>
+    </section>
+
+    <section class="wrap" id="experience">
+      <header class="section-head reveal">
+        <div>
+          <span class="section-label">04 / BUILD LOG</span>
+          <h2 data-id="Jejak belajar" data-en="Learning trail">Jejak belajar</h2>
+        </div>
+        <p data-id="Proses dan aktivitas yang memang tercermin dari proyek-proyek di atas." data-en="Learning steps reflected in the projects above.">Proses dan aktivitas yang memang tercermin dari proyek-proyek di atas.</p>
+      </header>
+
+      <div class="journey">
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <small data-id="Pendidikan / PPLG" data-en="Education / PPLG">Pendidikan / PPLG</small>
+            <h3 data-id="Belajar dasar pengembangan perangkat lunak" data-en="Learning software development basics">Belajar dasar pengembangan perangkat lunak</h3>
+            <p data-id="Mempelajari logika pemrograman, teknologi digital, dan proses pembuatan aplikasi serta game." data-en="Learning programming logic, digital technology, and how apps and games are made.">Mempelajari logika pemrograman, teknologi digital, dan proses pembuatan aplikasi serta game.</p>
+          </article>
+          <article class="timeline-item">
+            <small>WEB / PRACTICE</small>
+            <h3 data-id="Membangun halaman dan interaksi" data-en="Building pages and interactions">Membangun halaman dan interaksi</h3>
+            <p data-id="Mencoba HTML, CSS, dan JavaScript lewat portofolio dan konsep platform belajar." data-en="Practicing HTML, CSS, and JavaScript through a portfolio and learning-platform concepts.">Mencoba HTML, CSS, dan JavaScript lewat portofolio dan konsep platform belajar.</p>
+          </article>
+          <article class="timeline-item">
+            <small>GAME / EXPERIMENT</small>
+            <h3 data-id="Membuat interaksi di Pet Care Game" data-en="Building interactions in Pet Care Game">Membuat interaksi di Pet Care Game</h3>
+            <p data-id="Mengeksplorasi aktivitas pemain dan respons game melalui proyek Scratch yang bisa dicoba di atas." data-en="Exploring player actions and game responses in the Scratch project above.">Mengeksplorasi aktivitas pemain dan respons game melalui proyek Scratch yang bisa dicoba di atas.</p>
+          </article>
+          <article class="timeline-item">
+            <small data-id="Berlanjut" data-en="Ongoing">Berlanjut</small>
+            <h3 data-id="Menguji, memperbaiki, mendokumentasikan" data-en="Testing, improving, documenting">Menguji, memperbaiki, mendokumentasikan</h3>
+            <p data-id="Menambahkan proyek ke portofolio dengan keterangan yang jelas tentang status dan kontribusi." data-en="Adding projects with clear notes about status and contribution.">Menambahkan proyek ke portofolio dengan keterangan yang jelas tentang status dan kontribusi.</p>
+          </article>
+        </div>
+
+        <aside class="reveal">
+          <div class="record">
+            <small data-id="Pendidikan" data-en="Education">Pendidikan</small>
+            <h3 data-id="Kelas X / PPLG" data-en="Grade X / PPLG">Kelas X / PPLG</h3>
+            <p data-id="Nama sekolah dan periode belum dicantumkan. Lengkapi dengan informasi yang benar sebelum dipublikasikan." data-en="School name and dates are not listed. Add accurate information before publishing.">SMKN 2 Banjarmasin</p>
+          </div>
+          <div class="record" id="certificates">
+            <small data-id="Sertifikat / Penghargaan" data-en="Certificates / Awards">Sertifikat / Penghargaan</small>
+            <h3 data-id="Belum ada yang ditampilkan" data-en="Nothing listed yet">Belum ada yang ditampilkan</h3>
+            <p data-id="Bagian ini siap diisi setelah kamu punya dokumen yang benar-benar ingin dibagikan." data-en="This section is ready for certificates you actually want to share.">Bagian ini siap diisi setelah saya punya dokumen yang benar-benar ingin dibagikan.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="notes">
+      <header class="section-head reveal">
+        <div>
+          <span class="section-label">05 / FIELD NOTES</span>
+          <h2 data-id="Hal yang kupelajari" data-en="Things I'm learning">Hal yang kupelajari</h2>
+        </div>
+        <p data-id="Catatan singkat dari proses membuat dan memperbaiki karya." data-en="Short notes from making and improving projects.">Catatan singkat dari proses membuat dan memperbaiki karya.</p>
+      </header>
+
+      <div class="notes">
+        <article class="note reveal">
+          <small>NOTE 001 / WEB</small>
+          <h3 data-id="Navigasi yang jelas mengurangi tebakan." data-en="Clear navigation leaves less to guess.">Navigasi yang jelas mengurangi tebakan.</h3>
+          <p data-id="Pengunjung sebaiknya tahu apa yang bisa dilakukan setelah melihat satu bagian halaman." data-en="Visitors should know what they can do next.">Pengunjung sebaiknya tahu apa yang bisa dilakukan setelah melihat satu bagian halaman.</p>
+        </article>
+        <article class="note reveal">
+          <small>NOTE 002 / GAME</small>
+          <h3 data-id="Urutan aksi mengubah pengalaman bermain." data-en="Action order changes how a game feels.">Urutan aksi mengubah pengalaman bermain.</h3>
+          <p data-id="Gerak, animasi, dan respons perlu selaras supaya aksi terasa tepat." data-en="Movement, animation, and response need to line up.">Gerak, animasi, dan respons perlu selaras supaya aksi terasa tepat.</p>
+        </article>
+        <article class="note reveal">
+          <small>NOTE 003 / PROCESS</small>
+          <h3 data-id="Konsep perlu diberi label yang jujur." data-en="A concept should be labeled honestly.">Konsep perlu diberi label yang jujur.</h3>
+          <p data-id="Membedakan demo dan ide membantu orang memahami sejauh mana proyek berkembang." data-en="Separating a demo from an idea helps people understand its progress.">Membedakan demo dan ide membantu orang memahami sejauh mana proyek berkembang.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="contact">
+      <header class="section-head reveal">
+        <div>
+          <span class="section-label">06 / CONTACT</span>
+          <h2 data-id="Kirim sinyal" data-en="Send a signal">Kirim sinyal</h2>
+        </div>
+        <p data-id="Untuk diskusi tentang proyek, teknologi, atau ide kreatif." data-en="For conversations about projects, technology, or creative ideas.">Untuk diskusi tentang proyek, teknologi, atau ide kreatif.</p>
+      </header>
+
+      <div class="contact">
+        <div class="reveal">
+          <h3 class="contact-title" data-id="Ada ide?<br>Mari mulai." data-en="Have an idea?<br>Let's start.">Ada ide?<br>Mari mulai.</h3>
+          <p class="contact-copy" data-id="Hubungi saya lewat email atau kunjungi profil berikut." data-en="Contact me by email or visit these profiles.">Hubungi saya lewat email atau kunjungi profil berikut.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:afrizairfan203@gmail.com"><span>Email</span><span>afrizairfan203@gmail.com ↗</span></a>
+            <a class="contact-link" href="https://github.com/elipran-blip/" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>elipran-blip ↗</span></a>
+            <a class="contact-link" href="https://www.instagram.com/itsirfanz/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@itsirfanz ↗</span></a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div>
+            <label for="name" data-id="Nama" data-en="Name">Nama</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Nama kamu" required>
+          </div>
+          <div>
+            <label for="email" data-id="Email" data-en="Email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Email kamu" required>
+          </div>
+          <div>
+            <label for="message" data-id="Pesan" data-en="Message">Pesan</label>
+            <textarea id="message" name="message" placeholder="Tulis pesan..." required></textarea>
+          </div>
+          <button type="submit" data-id="Buka email ↗" data-en="Open email ↗">Buka email ↗</button>
+          <p class="form-note" data-id="Form ini membuka aplikasi email, tidak mengirim ke server website." data-en="This opens your email app; the website doesn't store or send the form.">Form ini membuka aplikasi email, tidak mengirim ke server website.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Irfan Afriza</span>
+      <span data-id="Dibuat sambil terus bereksperimen" data-en="Made while keeping on experimenting">Dibuat sambil terus bereksperimen</span>
+      <a href="#home" data-id="Kembali ke atas ↑" data-en="Back to top ↑">Kembali ke atas ↑</a>
+    </div>
+    <div class="footer-mark" aria-hidden="true">IRFAN.</div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const navLinks = document.getElementById("navLinks");
+    const menuButton = document.getElementById("menuButton");
+    const themeButton = document.getElementById("themeButton");
+    const languageButton = document.getElementById("languageButton");
+    const searchInput = document.getElementById("projectSearch");
+    const projects = [...document.querySelectorAll(".project")];
+    const filters = [...document.querySelectorAll(".filter")];
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+
+    let language = "id";
+    let activeFilter = "all";
+
+    try {
+      const savedTheme = localStorage.getItem("irfan-portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        root.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+
+    function updateThemeButton() {
+      const dark = root.dataset.theme === "dark" ||
+        (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+      themeButton.textContent = dark ? "☼" : "☾";
+      themeButton.setAttribute("aria-label", dark ? "Ganti ke tema terang" : "Ganti ke tema gelap");
+    }
+
+    themeButton.addEventListener("click", () => {
+      const dark = root.dataset.theme === "dark" ||
+        (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+      root.dataset.theme = dark ? "light" : "dark";
+
+      try {
+        localStorage.setItem("irfan-portfolio-theme", root.dataset.theme);
+      } catch (error) {}
+
+      updateThemeButton();
+    });
+
+    updateThemeButton();
+
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    function updateProjects() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      projects.forEach(project => {
+        const categories = project.dataset.category.split(" ");
+        const searchable = `${project.dataset.search} ${project.innerText}`.toLowerCase();
+        const matchFilter = activeFilter === "all" || categories.includes(activeFilter);
+        const matchQuery = searchable.includes(query);
+        const show = matchFilter && matchQuery;
+
+        project.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      emptyState.classList.toggle("show", visible === 0);
+      resultCount.textContent = language === "id"
+        ? `${String(visible).padStart(2, "0")} karya ditampilkan`
+        : `${String(visible).padStart(2, "0")} projects shown`;
+    }
+
+    searchInput.addEventListener("input", updateProjects);
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        updateProjects();
+      });
+    });
+
+    languageButton.addEventListener("click", () => {
+      language = language === "id" ? "en" : "id";
+      root.lang = language;
+
+      document.querySelectorAll("[data-id][data-en]").forEach(element => {
+        element.innerHTML = element.dataset[language];
+      });
+
+      languageButton.textContent = language === "id" ? "EN" : "ID";
+      searchInput.placeholder = language === "id"
+        ? "Cari proyek, teknologi, atau kategori..."
+        : "Search projects, technology, or category...";
+
+      updateProjects();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const values = new FormData(event.currentTarget);
+      const name = values.get("name").toString().trim();
+      const email = values.get("email").toString().trim();
+      const message = values.get("message").toString().trim();
+      const subject = encodeURIComponent(`Pesan portofolio — ${name}`);
+      const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+
+      window.location.href =
+        `mailto:afrizairfan203@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .1 });
+
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+      const sections = [...navLinks.querySelectorAll("a")]
+        .map(link => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+        .filter(item => item.section);
+
+      const activeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            sections.forEach(item => {
+              item.link.classList.toggle("active", item.section === entry.target);
+            });
+          }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+
+      sections.forEach(item => activeObserver.observe(item.section));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    updateProjects();
+  </script>
+</body>
+</html>
