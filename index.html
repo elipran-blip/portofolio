@@ -1203,10 +1203,68 @@
     @media (max-width: 600px) {
       .live-preview iframe { height: 390px; }
     }
+
+ body {
+  position: relative;
+  isolation: isolate;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Matikan pola background lama yang memakai foto */
+body::before,
+body::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Video memenuhi layar */
+.bg-illustration {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) brightness(.75);
+  opacity: .6;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Konten halaman berada di atas video */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-illustration {
+  position: fixed !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: cover !important;
+  filter: none !important;
+  opacity: .85 !important;
+  mix-blend-mode: normal !important;
+}
   </style>
+
+  
 </head>
 
 <body>
+
+<video class="bg-illustration" autoplay muted loop playsinline preload="auto">
+  <source src="./ilustrasi-asap.mp4" type="video/mp4">
+</video>
+
   <a class="skip" href="#main" data-id="Lewati ke konten" data-en="Skip to content">Lewati ke konten</a>
 
   <header class="nav">
@@ -1727,5 +1785,22 @@
 
     updateProjects();
   </script>
+
+  <script>
+  const bgVideo = document.querySelector(".bg-illustration");
+  bgVideo.muted = true;
+
+  function mulaiVideo() {
+    bgVideo.play().catch(error => {
+      console.log("Browser gagal memulai video:", error);
+    });
+  }
+
+  if (bgVideo.readyState >= 2) {
+    mulaiVideo();
+  } else {
+    bgVideo.addEventListener("loadeddata", mulaiVideo, { once: true });
+  }
+</script>
 </body>
 </html>
