@@ -1372,6 +1372,20 @@ footer {
     display: none;
   }
 }
+
+    :root:not([data-theme="dark"]) #about h1,
+:root:not([data-theme="dark"]) #about p,
+:root:not([data-theme="dark"]) #about blockquote {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Teks di kartu tetap gelap */
+:root:not([data-theme="dark"]) #about .record,
+:root:not([data-theme="dark"]) #about .record * {
+  color: #222 !important;
+  -webkit-text-fill-color: #222 !important;
+}
   </style>
 
   
