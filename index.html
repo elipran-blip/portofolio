@@ -1254,12 +1254,111 @@ footer {
   opacity: .85 !important;
   mix-blend-mode: normal !important;
 }
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  summary {
+    cursor: none;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
+  .snake-cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .snake-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .snake-head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    overflow: visible;
+    fill: var(--ink);
+  }
+
+  .snake-face {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .snake-belly {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 1.5;
+    opacity: .7;
+  }
+
+  .snake-eye {
+    fill: var(--bg);
+  }
+
+  .snake-pupil {
+    fill: var(--ink);
+  }
+
+  .snake-tongue {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: snake-tongue-flick 1.8s ease-in-out infinite;
+  }
+
+  .snake-segment {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--bg);
+  }
+
+  .snake-cursor.is-hover .snake-head {
+    width: 58px;
+  }
+}
+
+@keyframes snake-tongue-flick {
+  0%, 78%, 100% { opacity: .25; transform: scaleX(.35); }
+  83%, 91% { opacity: 1; transform: scaleX(1); }
+}
+
+@media (pointer: coarse) {
+  .snake-cursor {
+    display: none;
+  }
+}
   </style>
 
   
 </head>
 
 <body>
+  <div class="snake-cursor" id="snakeCursor" aria-hidden="true">
+  <svg class="snake-head" viewBox="0 0 90 44">
+    <path class="snake-face" d="M5 22C15 8 34 7 49 11C60 14 65 19 74 21L79 22L74 24C65 26 60 31 49 33C34 37 15 36 5 22Z"/>
+    <path class="snake-belly" d="M13 27C28 34 48 34 64 26"/>
+    <circle class="snake-eye" cx="51" cy="16" r="4"/>
+    <circle class="snake-pupil" cx="52" cy="16" r="1.5"/>
+    <path class="snake-tongue" d="M78 22L85 22M85 22L89 18M85 22L89 26"/>
+  </svg>
+</div>
 
 <video class="bg-illustration" autoplay muted loop playsinline preload="auto">
   <source src="./ilustrasi-asap.mp4" type="video/mp4">
@@ -1536,7 +1635,7 @@ footer {
           </article>
         </div>
 
-       <aside class="reveal">
+        <aside class="reveal">
   <div class="record">
     <small data-id="Pendidikan" data-en="Education">Pendidikan</small>
     <h3 data-id="Kelas X / PPLG" data-en="Grade X / PPLG">Kelas X / PPLG</h3>
@@ -1813,6 +1912,101 @@ footer {
   } else {
     bgVideo.addEventListener("loadeddata", mulaiVideo, { once: true });
   }
+
+  (() => {
+  const snake = document.getElementById("snakeCursor");
+  const head = snake?.querySelector(".snake-head");
+
+  if (!snake || !head || !window.matchMedia("(pointer: fine)").matches) return;
+
+  const count = 24;
+  const spacing = 8;
+  const startX = window.innerWidth / 2;
+  const startY = window.innerHeight / 2;
+  const chain = Array.from({ length: count + 1 }, () => ({
+    x: startX,
+    y: startY
+  }));
+  const segments = [];
+
+  let targetX = startX;
+  let targetY = startY;
+  let heading = 0;
+
+  for (let i = 0; i < count; i++) {
+    const segment = document.createElement("span");
+    segment.className = "snake-segment";
+
+    const size = Math.max(4, 13 - i * 0.38);
+    segment.style.width = `${size * 1.4}px`;
+    segment.style.height = `${size * 0.8}px`;
+
+    snake.appendChild(segment);
+    segments.push(segment);
+  }
+
+  document.addEventListener("pointermove", event => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    snake.classList.add("is-visible");
+  });
+
+  document.addEventListener("pointerover", event => {
+    const target = event.target instanceof Element
+      ? event.target.closest("a, button, summary")
+      : null;
+
+    snake.classList.toggle("is-hover", Boolean(target));
+  });
+
+  function animate(time) {
+    const moveX = targetX - chain[0].x;
+    const moveY = targetY - chain[0].y;
+
+    if (Math.hypot(moveX, moveY) > 1) {
+      heading = Math.atan2(moveY, moveX);
+    }
+
+    chain[0].x += moveX * 0.25;
+    chain[0].y += moveY * 0.25;
+
+    for (let i = 1; i < chain.length; i++) {
+      const previous = chain[i - 1];
+      const point = chain[i];
+      const dx = previous.x - point.x;
+      const dy = previous.y - point.y;
+      const distance = Math.hypot(dx, dy) || 1;
+
+      point.x = previous.x - (dx / distance) * spacing;
+      point.y = previous.y - (dy / distance) * spacing;
+    }
+
+    head.style.transform =
+      `translate3d(${chain[0].x}px, ${chain[0].y}px, 0) translate(-50%, -50%) rotate(${heading}rad)`;
+
+    segments.forEach((segment, i) => {
+      const index = i + 1;
+      const point = chain[index];
+      const before = chain[index - 1];
+      const after = chain[Math.min(index + 1, chain.length - 1)];
+      const dx = before.x - after.x;
+      const dy = before.y - after.y;
+      const length = Math.hypot(dx, dy) || 1;
+      const wave = Math.sin(time * 0.009 - i * 0.5) * (2 + i * 0.12);
+
+      const x = point.x - (dy / length) * wave;
+      const y = point.y + (dx / length) * wave;
+      const angle = Math.atan2(dy, dx);
+
+      segment.style.transform =
+        `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${angle}rad)`;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
 </script>
 </body>
 </html>
